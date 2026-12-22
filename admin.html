@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10111b">
+    <title>Painel de ofertas — Busca Certa</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="admin.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell admin-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Busca Certa, início">
+          <span class="brand-mark" aria-hidden="true">↗</span>
+          <span>busca<span class="brand-accent">certa</span></span>
+        </a>
+        <a class="topbar-note back-link" href="/">Voltar ao site</a>
+      </header>
+
+      <section class="admin-intro">
+        <p class="eyebrow">PAINEL DE PUBLICAÇÃO</p>
+        <h1>Organize suas <span>ofertas.</span></h1>
+        <p class="hero-copy">
+          Cadastre links de afiliado válidos. O servidor agenda até três ofertas por dia quando as integrações estiverem configuradas.
+        </p>
+      </section>
+
+      <section class="admin-card">
+        <h2>Conexões</h2>
+        <p id="connection-status" class="admin-status" role="status">Verificando configurações…</p>
+        <p class="admin-help">
+          O agendamento usa os horários configurados no servidor. Instagram exige imagem pública e direciona para o link da bio.
+          WhatsApp envia apenas para contatos inscritos usando um modelo aprovado.
+        </p>
+      </section>
+
+      <section class="admin-card">
+        <h2>Acesso administrativo</h2>
+        <label for="admin-token">Token do painel</label>
+        <input id="admin-token" type="password" autocomplete="current-password" placeholder="Token configurado no servidor">
+        <p class="admin-help">O token fica apenas nesta aba e não é salvo no navegador.</p>
+        <button id="load-offers" class="secondary-button" type="button">Carregar fila</button>
+      </section>
+
+      <section class="admin-card">
+        <h2>Adicionar oferta</h2>
+        <form id="offer-form" class="offer-form">
+          <label for="offer-title">Nome do produto</label>
+          <input id="offer-title" name="title" minlength="3" maxlength="120" required>
+
+          <div class="form-grid">
+            <div>
+              <label for="offer-category">Categoria</label>
+              <select id="offer-category" name="category" required>
+                <option value="casa">Casa</option>
+                <option value="eletronicos">Eletrônicos</option>
+              </select>
+            </div>
+            <div>
+              <label for="offer-marketplace">Loja</label>
+              <select id="offer-marketplace" name="marketplace" required>
+                <option value="shopee">Shopee</option>
+                <option value="mercadolivre">Mercado Livre</option>
+              </select>
+            </div>
+          </div>
+
+          <label for="offer-price">Preço (R$)</label>
+          <input id="offer-price" name="price" type="number" min="0.01" step="0.01" required>
+
+          <label for="offer-url">Link de afiliado</label>
+          <input id="offer-url" name="affiliateUrl" type="url" placeholder="https://..." required>
+
+          <label for="offer-image">URL pública HTTPS da imagem do produto</label>
+          <input id="offer-image" name="imageUrl" type="url" placeholder="https://..." required>
+
+          <label for="offer-description">Descrição curta (opcional)</label>
+          <textarea id="offer-description" name="description" maxlength="240" rows="3"></textarea>
+
+          <button class="search-button" type="submit">Adicionar à fila <span aria-hidden="true">↗</span></button>
+          <p id="form-message" class="admin-status" role="status"></p>
+        </form>
+      </section>
+
+      <section class="admin-card">
+        <div class="admin-list-heading">
+          <h2>Fila de ofertas</h2>
+          <button id="refresh-offers" class="secondary-button" type="button">Atualizar</button>
+        </div>
+        <p id="queue-empty" class="admin-help">Informe o token e carregue a fila.</p>
+        <div id="admin-offers" class="admin-offers"></div>
+      </section>
+
+      <footer class="footer admin-footer">
+        <span>Não publique para contatos sem consentimento.</span>
+        <span>As ofertas precisam ter links de afiliado válidos.</span>
+      </footer>
+    </main>
+  </body>
+</html>
