@@ -1,0 +1,76 @@
+const searchForm = document.querySelector("#search-form");
+const queryInput = document.querySelector("#product-query");
+const resultsSection = document.querySelector("#results-section");
+const resultCards = document.querySelector("#result-cards");
+const searchSummary = document.querySelector("#search-summary");
+
+const stores = {
+  shopee: {
+    name: "Shopee",
+    description: "Veja produtos, ofertas e avaliações disponíveis na Shopee.",
+    buildUrl: (query) => `https://shopee.com.br/search?keyword=${encodeURIComponent(query)}`,
+  },
+  mercadolivre: {
+    name: "Mercado Livre",
+    description: "Confira anúncios e opções de entrega no Mercado Livre.",
+    buildUrl: (query) => `https://lista.mercadolivre.com.br/${encodeURIComponent(query)}`,
+  },
+};
+
+function getSelectedStores() {
+  const selection = searchForm.elements.store.value;
+  return selection === "both" ? Object.keys(stores) : [selection];
+}
+
+function renderResults(query) {
+  const selectedStores = getSelectedStores();
+  const trimmedQuery = query.trim();
+  const storeNames = selectedStores.map((storeKey) => stores[storeKey].name);
+
+  searchSummary.textContent =
+    selectedStores.length === 2
+      ? `Busca por “${trimmedQuery}” nas duas lojas.`
+      : `Busca por “${trimmedQuery}” na ${storeNames[0]}.`;
+
+  resultCards.replaceChildren(
+    ...selectedStores.map((storeKey) => {
+      const store = stores[storeKey];
+      const card = document.createElement("article");
+      card.className = "result-card";
+
+      const name = document.createElement("h3");
+      name.className = "store-name";
+      name.textContent = store.name;
+
+      const description = document.createElement("p");
+      description.className = "store-description";
+      description.textContent = store.description;
+
+      const link = document.createElement("a");
+      link.className = "result-link";
+      link.href = store.buildUrl(trimmedQuery);
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.append("Ver resultados ", Object.assign(document.createElement("span"), { textContent: "↗" }));
+
+      card.append(name, description, link);
+      return card;
+    }),
+  );
+
+  resultsSection.hidden = false;
+  resultsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+searchForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (!searchForm.reportValidity()) return;
+  renderResults(queryInput.value);
+});
+
+document.querySelectorAll(".suggestion").forEach((button) => {
+  button.addEventListener("click", () => {
+    queryInput.value = button.dataset.query;
+    renderResults(queryInput.value);
+  });
+});
