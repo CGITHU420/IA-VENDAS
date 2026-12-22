@@ -1,6 +1,6 @@
 # Busca Certa
 
-Site estático para abrir buscas de produtos na Shopee e no Mercado Livre. Não usa IA, não gera links afiliados e não publica ofertas em redes sociais.
+Site estático para abrir buscas de produtos na Shopee, no Mercado Livre, na Temu e na Shein. Não usa IA, não gera links afiliados e não publica ofertas em redes sociais.
 
 ## Publicação
 

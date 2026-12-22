@@ -6,25 +6,25 @@
     <meta name="theme-color" content="#10111b">
     <meta
       name="description"
-      content="Pesquise produtos na Shopee e no Mercado Livre em um só lugar."
+      content="Pesquise produtos na Shopee, no Mercado Livre, na Temu e na Shein em um só lugar."
     >
-    <title>Busca Certa — Encontre em duas lojas</title>
+    <title>Busca Certa — Pesquise em quatro lojas</title>
     <link rel="stylesheet" href="styles.css">
     <script src="app.js" defer></script>
   </head>
   <body>
     <main class="page-shell">
       <header class="topbar">
-        <a class="brand" href="./" aria-label="Busca Certa, início">
+        <a class="brand" href="/" aria-label="Busca Certa, início">
           <span class="brand-mark" aria-hidden="true">↗</span>
           <span>busca<span class="brand-accent">certa</span></span>
         </a>
-        <span class="topbar-note"><span class="status-dot"></span> Shopee + Mercado Livre</span>
+        <span class="topbar-note"><span class="status-dot"></span> 4 lojas</span>
       </header>
 
       <section class="hero" aria-labelledby="page-title">
         <p class="eyebrow"><span aria-hidden="true">✳</span> COMPRE COM MAIS INTENÇÃO</p>
-        <h1 id="page-title">Sua próxima boa compra <br>começa <span>aqui.</span></h1>
+        <h1 id="page-title">Sua próxima boa compra<br>começa <span>aqui.</span></h1>
         <p class="hero-copy">
           Descreva o produto que procura e abra a busca diretamente nas lojas.
         </p>
@@ -53,7 +53,7 @@
             <label class="store-option">
               <input type="radio" name="store" value="both" checked>
               <span class="radio-mark"></span>
-              <span>Nas duas lojas</span>
+              <span>Em todas as lojas</span>
             </label>
             <label class="store-option">
               <input type="radio" name="store" value="shopee">
@@ -64,6 +64,16 @@
               <input type="radio" name="store" value="mercadolivre">
               <span class="radio-mark"></span>
               <span>Mercado Livre</span>
+            </label>
+            <label class="store-option">
+              <input type="radio" name="store" value="temu">
+              <span class="radio-mark"></span>
+              <span>Temu</span>
+            </label>
+            <label class="store-option">
+              <input type="radio" name="store" value="shein">
+              <span class="radio-mark"></span>
+              <span>Shein</span>
             </label>
           </fieldset>
         </form>
@@ -80,7 +90,7 @@
         <div class="results-heading">
           <div>
             <p class="eyebrow">SUA BUSCA ESTÁ PRONTA</p>
-            <h2 id="results-title">Escolha onde continuar</h2>
+            <h2>Escolha onde continuar</h2>
           </div>
           <p id="search-summary" class="search-summary"></p>
         </div>

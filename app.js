@@ -21,6 +21,18 @@ const stores = {
       return `https://lista.mercadolivre.com.br/${encodeURIComponent(slug)}`;
     },
   },
+  temu: {
+    name: "Temu",
+    preposition: "na",
+    description: "Explore ofertas e produtos variados disponíveis na Temu.",
+    buildUrl: (query) => `https://www.temu.com/br/search_result.html?search_key=${encodeURIComponent(query)}`,
+  },
+  shein: {
+    name: "Shein",
+    preposition: "na",
+    description: "Veja opções, avaliações e preços disponíveis na Shein.",
+    buildUrl: (query) => `https://br.shein.com/pdsearch/${encodeURIComponent(query)}/`,
+  },
 };
 
 function getSelectedStores() {
@@ -35,13 +47,13 @@ function renderResults(query) {
   const firstStore = stores[selectedStores[0]];
 
   resultsTitle.textContent =
-    selectedStores.length === 2
+    selectedStores.length > 1
       ? "Escolha onde continuar"
       : `Continuar ${firstStore.preposition} ${firstStore.name}`;
 
   searchSummary.textContent =
-    selectedStores.length === 2
-      ? `Busca por “${trimmedQuery}” nas duas lojas.`
+    selectedStores.length > 1
+      ? `Busca por “${trimmedQuery}” em todas as lojas.`
       : `Busca por “${trimmedQuery}” ${firstStore.preposition} ${storeNames[0]}.`;
 
   resultCards.replaceChildren(
