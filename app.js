@@ -2,16 +2,19 @@ const searchForm = document.querySelector("#search-form");
 const queryInput = document.querySelector("#product-query");
 const resultsSection = document.querySelector("#results-section");
 const resultCards = document.querySelector("#result-cards");
+const resultsTitle = document.querySelector("#results-title");
 const searchSummary = document.querySelector("#search-summary");
 
 const stores = {
   shopee: {
     name: "Shopee",
+    preposition: "na",
     description: "Veja produtos, ofertas e avaliações disponíveis na Shopee.",
     buildUrl: (query) => `https://shopee.com.br/search?keyword=${encodeURIComponent(query)}`,
   },
   mercadolivre: {
     name: "Mercado Livre",
+    preposition: "no",
     description: "Confira anúncios e opções de entrega no Mercado Livre.",
     buildUrl: (query) => `https://lista.mercadolivre.com.br/${encodeURIComponent(query)}`,
   },
@@ -27,10 +30,15 @@ function renderResults(query) {
   const trimmedQuery = query.trim();
   const storeNames = selectedStores.map((storeKey) => stores[storeKey].name);
 
+  const firstStore = stores[selectedStores[0]];
+  resultsTitle.textContent =
+    selectedStores.length === 2
+      ? "Escolha onde continuar"
+      : `Continuar ${firstStore.preposition} ${firstStore.name}`;
   searchSummary.textContent =
     selectedStores.length === 2
       ? `Busca por “${trimmedQuery}” nas duas lojas.`
-      : `Busca por “${trimmedQuery}” na ${storeNames[0]}.`;
+      : `Busca por “${trimmedQuery}” ${firstStore.preposition} ${storeNames[0]}.`;
 
   resultCards.replaceChildren(
     ...selectedStores.map((storeKey) => {
@@ -72,5 +80,13 @@ document.querySelectorAll(".suggestion").forEach((button) => {
   button.addEventListener("click", () => {
     queryInput.value = button.dataset.query;
     renderResults(queryInput.value);
+  });
+});
+
+searchForm.querySelectorAll('input[name="store"]').forEach((radio) => {
+  radio.addEventListener("change", () => {
+    if (!resultsSection.hidden && queryInput.value.trim().length >= 2) {
+      renderResults(queryInput.value);
+    }
   });
 });
